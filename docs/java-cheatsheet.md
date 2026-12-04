@@ -35,6 +35,7 @@ Java 24 の構文、型、標準 API、変換方法をすぐに確認するた�
   - [キュー・スタック・両端キュー](#キュースタック両端キュー)
   - [`PriorityQueue`](#priorityqueue)
   - [`Collections`](#collections)
+  - [コレクションの出力](#コレクションの出力)
 - [型変換](#型変換)
   - [数値変換](#数値変換)
   - [`int[]` と `long[]` を変換する](#int-と-long-を変換する)
@@ -854,21 +855,7 @@ List<String> mutable = new ArrayList<>(Arrays.asList(array));
 
 配列との変換は[型変換](#型変換)、順序の指定は[比較とソート](#比較とソート)を参照する。
 
-#### リストを空白区切りで出力する
-
-テンプレートの `printArray` は、配列に加えて `List<?>` を受け取れる。
-
-```java
-printArray(List.of(1, 2, 3));           // 1 2 3
-printArray(List.of(1L, 2L, 3L));        // 1 2 3
-printArray(List.of("red", "green"));   // red green
-printArray(List.of('a', 'b', 'c'));     // a b c
-printArray(List.of());                // 改行だけ
-```
-
-要素間に空白を入れ、末尾に改行を出力する。`null` 要素は `null` として出力する。
-
-カンマなど別の区切り文字を使う場合は、[区切り文字を指定した出力](#カンマなどの区切り文字を指定して出力する)を参照する。
+出力方法は[コレクションの出力](#コレクションの出力)を参照する。
 
 ### `Set`
 
@@ -1080,6 +1067,30 @@ T maximum = Collections.max(list);
 int frequency = Collections.frequency(list, value);
 int index = Collections.binarySearch(list, key);
 ```
+
+### コレクションの出力
+
+テンプレートの `printArray` は、配列に加えて `Collection<?>` を受け取れる。List・Set・Queue の要素を反復順に出力する。
+
+```java
+printArray(List.of(1, 2, 3));           // 1 2 3
+printArray(List.of(1L, 2L, 3L));        // 1 2 3
+printArray(List.of("red", "green"));   // red green
+printArray(List.of('a', 'b', 'c'));     // a b c
+printArray(List.of());                // 改行だけ
+```
+
+要素間に空白を入れ、末尾に改行を出力する。`null` 要素は `null` として出力する。
+
+```java
+printArray(new LinkedHashSet<>(List.of(3, 1, 2))); // 3 1 2
+printArray(new TreeSet<>(List.of(3, 1, 2)));       // 1 2 3
+printArray(new ArrayDeque<>(List.of(3, 1, 2)));    // 3 1 2
+```
+
+HashSet は反復順を保証しない。PriorityQueue の反復順は優先順位順とは限らない。
+
+カンマなど別の区切り文字を使う場合は、[区切り文字を指定した出力](#カンマなどの区切り文字を指定して出力する)を参照する。
 
 ## 型変換
 
