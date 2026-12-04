@@ -4,6 +4,7 @@ import java.io.InputStream;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.io.UncheckedIOException;
+import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
 import java.util.NoSuchElementException;
@@ -165,7 +166,7 @@ public class Main {
     }
 
     /**
-     * リストの要素を空白区切りで1行に出力する。空リストは改行だけを出力する。
+     * コレクションの要素を反復順に空白区切りで1行に出力する。空の場合は改行だけを出力する。
      * 各要素は {@link String#valueOf(Object)} で文字列化する。時間計算量は O(n)。
      *
      * <pre>{@code
@@ -173,9 +174,9 @@ public class Main {
      * printArray(List.of("red", "green")); // red green
      * }</pre>
      *
-     * @param values 出力するリスト
+     * @param values 出力するコレクション
      */
-    private static void printArray(List<?> values) {
+    private static void printArray(Collection<?> values) {
         boolean first = true;
         for (Object value : values) {
             if (!first) {

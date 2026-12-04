@@ -174,7 +174,7 @@ Java テンプレートはプロジェクト内の `template/` で管理する�
 - `template/Main.java`: 標準入出力を備えた、`acc new` で生成する Java コード
 - `template/template.json`: atcoder-cli のテンプレート設定
 
-`Main.java` には、数値・文字列・配列・文字グリッドの入力、固定小数点・空白区切りの配列やリスト・Yes/No の出力を用意している。標準入出力の補助機能を追加する場合は `template/Main.java` を編集し、次のコマンドで atcoder-cli の設定ディレクトリへ反映する。
+`Main.java` には、数値・文字列・配列・文字グリッドの入力、固定小数点・空白区切りの配列やコレクション・Yes/No の出力を用意している。標準入出力の補助機能を追加する場合は `template/Main.java` を編集し、次のコマンドで atcoder-cli の設定ディレクトリへ反映する。
 
 ```bash
 make template-sync
